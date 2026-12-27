@@ -9,7 +9,7 @@
 }
 
 body {
-  background: #0d0c18;
+  background: #1c1936;
   color: #ffffff;
   font-family: system-ui, Arial, Helvetica, sans-serif;
 }
@@ -21,4 +21,20 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Fond du bureau : dégradés et points en CSS, aucune image à télécharger */
+@media (min-width: 64rem) {
+  .fond {
+    background:
+      radial-gradient(#ffffff1f 1.5px, transparent 2px) 0 0 / 28px 28px,
+      radial-gradient(60rem 40rem at 100% 0, #5b3f8c88, transparent),
+      radial-gradient(50rem 40rem at 0 100%, #1f6b6688, transparent),
+      #1c1936;
+  }
+}
+
+/* La page derrière une fiche ouverte ne défile pas */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
