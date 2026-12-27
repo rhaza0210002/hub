@@ -66,7 +66,7 @@ export default function AppIcon({ app }: { app: App }) {
                   href={aPropos.contact}
                   className="font-semibold underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  Me contacter
+                  Me contacter sur GitHub
                 </a>
               ) : (
                 "Contact : à compléter."

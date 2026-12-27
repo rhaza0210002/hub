@@ -18,8 +18,9 @@ export const aPropos: {
   contact: string | null; // ex. "mailto:…" ou l'adresse d'un profil public
 } = {
   titre: "Développeuse web fullstack",
-  presentation: "À compléter : qui je suis.",
-  contact: null,
+  presentation: 
+    "Mallaury, développeuse web fullstack. Je crée des outils doux et accessibles pour les cerveaux qui partent dans tous les sens : peu de décisions, pas de pression, et un peu d'aventure.",
+  contact: "https://github.com/rhaza0210002",
 };
 
 export const apps: App[] = [
@@ -28,7 +29,7 @@ export const apps: App[] = [
     nom: "Besace",
     icone: "🎒",
     couleur: "#ffb86b",
-    phrase: "À compléter : présentation de Besace.",
+    phrase: "Prépare tes sorties comme des quêtes. Ton kit à cocher, ton heure de départ, et tu pars l'esprit léger.",
     lien: "https://besace.pages.dev/",
     statut: "disponible",
   },
@@ -37,7 +38,7 @@ export const apps: App[] = [
     nom: "ManaQuest",
     icone: "🧙",
     couleur: "#c3a6ff",
-    phrase: "À compléter : présentation de ManaQuest.",
+    phrase: "Ta journée devient une aventure. Des quêtes à la hauteur de ton énergie du jour, et le droit de se reposer.",
     lien: null,
     statut: "bientot",
   },
@@ -46,7 +47,7 @@ export const apps: App[] = [
     nom: "Dopa Game",
     icone: "🎲",
     couleur: "#7ee0c3",
-    phrase: "À compléter : présentation de Dopa Game.",
+    phrase: "Un dé virtuel te propose une activité quand tu ne sais pas quoi faire. À ton rythme, sans harcèlement.",
     lien: null,
     statut: "bientot",
   },
@@ -55,7 +56,7 @@ export const apps: App[] = [
     nom: "My Piggy Bank",
     icone: "🐷",
     couleur: "#ff9ec4",
-    phrase: "À compléter : présentation de My Piggy Bank.",
+    phrase: "Ton budget version jeu, pour suivre tes comptes sans angoisse.",
     lien: null,
     statut: "bientot",
   },
@@ -64,7 +65,7 @@ export const apps: App[] = [
     nom: "Livre de cuisine",
     icone: "📖",
     couleur: "#ffe27a",
-    phrase: "À compléter : présentation du Livre de cuisine.",
+    phrase: "Le livre de recettes de ta famille ou de tes amis, privé et partagé, pour ne plus perdre la tarte de mamie.",
     lien: null,
     statut: "bientot",
   },
