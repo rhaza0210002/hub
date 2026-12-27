@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Site entièrement statique, écrit dans `out/` (pour Cloudflare Pages).
+  output: "export",
 };
 
 export default nextConfig;

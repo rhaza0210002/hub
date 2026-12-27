@@ -1,30 +1,25 @@
-import React from 'react';
-import DataList from '@/app/_components/DataItem';
+import AppIcon from "./_components/AppIcon";
+import { apps } from "./apps";
+
 export default function Home() {
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen p-6 bg-gray-950 text-gray-100">
-      <div className="w-full max-w-2xl text-center space-y-8">
-        <header className="space-y-2">
-          <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">
-            Mon Projet Web
-          </h1>
-          <p className="text-gray-400">
-            Interface Hub Multi-outils
+    <main className="flex flex-1 flex-col sm:items-center sm:justify-center sm:p-6">
+      {/* Plein écran sur mobile, cadre de téléphone à partir de 640px */}
+      <div className="flex w-full flex-1 flex-col bg-ecran px-5 py-10 sm:min-h-[52rem] sm:max-w-[26rem] sm:flex-none sm:rounded-[3rem] sm:border-[0.75rem] sm:border-black sm:shadow-2xl sm:ring-2 sm:ring-[#6b6785]">
+        <header className="mb-10 text-center">
+          <h1 className="text-4xl font-bold">Mes applis</h1>
+          <p className="mt-3 text-xl text-[#d6d3ea]">
+            Des outils pensés pour les cerveaux TDAH, accessibles et sans
+            pression.
           </p>
         </header>
-
-        <section className="w-full py-4" aria-label="Section de test Supabase">
-          <p className="text-sm text-gray-400 mb-6">
-            Test de connexion avec la base de données Supabase :
-          </p>
-          
-          {/* Rendu du composant de liste */}
-          <DataList />
-        </section>
-
-        <footer className="text-xs text-gray-600">
-          Hub de développement • Prêt pour l'intégration du Header Retro / Cute
-        </footer>
+        <ul role="list" className="grid grid-cols-2 gap-x-4 gap-y-8">
+          {apps.map((app) => (
+            <li key={app.id}>
+              <AppIcon app={app} />
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   );
