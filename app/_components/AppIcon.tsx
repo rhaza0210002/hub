@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef } from "react";
-import type { App } from "../apps";
+import { aPropos, type App } from "../apps";
 
 const zone =
   "flex w-full flex-col items-center gap-2 rounded-2xl p-2 text-center focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -30,7 +30,9 @@ export default function AppIcon({ app }: { app: App }) {
     </>
   );
 
-  if (bientot) {
+  const estAPropos = app.id === "a-propos";
+
+  if (bientot || estAPropos) {
     return (
       <>
         <button
@@ -51,10 +53,26 @@ export default function AppIcon({ app }: { app: App }) {
           <h2 id={titre} className="text-3xl font-bold">
             {app.nom}
           </h2>
-          <p className="mt-2 text-lg font-semibold text-[#d6d3ea]">Bientôt</p>
-          <p id={texte} className="mt-4 text-xl">
-            {app.phrase}
+          <p className="mt-2 text-lg font-semibold text-[#d6d3ea]">
+            {estAPropos ? aPropos.titre : "Bientôt"}
           </p>
+          <p id={texte} className="mt-4 text-xl">
+            {estAPropos ? aPropos.presentation : app.phrase}
+          </p>
+          {estAPropos && (
+            <p className="mt-4 text-xl">
+              {aPropos.contact ? (
+                <a
+                  href={aPropos.contact}
+                  className="font-semibold underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  Me contacter
+                </a>
+              ) : (
+                "Contact : à compléter."
+              )}
+            </p>
+          )}
           <form method="dialog" className="mt-6">
             <button className="min-h-12 cursor-pointer rounded-full bg-white px-8 text-xl font-semibold text-black focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white">
               Fermer

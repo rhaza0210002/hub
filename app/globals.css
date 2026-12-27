@@ -13,3 +13,12 @@ body {
   color: #ffffff;
   font-family: system-ui, Arial, Helvetica, sans-serif;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

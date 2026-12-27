@@ -11,6 +11,17 @@ export type App = {
   statut: "disponible" | "bientot";
 };
 
+// Contenu de la fenêtre « À propos ».
+export const aPropos: {
+  titre: string;
+  presentation: string;
+  contact: string | null; // ex. "mailto:…" ou l'adresse d'un profil public
+} = {
+  titre: "Développeuse web fullstack",
+  presentation: "À compléter : qui je suis.",
+  contact: null,
+};
+
 export const apps: App[] = [
   {
     id: "besace",
@@ -62,7 +73,7 @@ export const apps: App[] = [
     nom: "À propos",
     icone: "👋",
     couleur: "#9fd0ff",
-    phrase: "À compléter : qui je suis.",
+    phrase: "Qui je suis et comment me contacter.",
     lien: null,
     statut: "disponible",
   },
