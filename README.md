@@ -1,6 +1,6 @@
 # hub
 
-Portfolio en forme d’écran de téléphone.
+Portfolio en grille d’applis, adapté au téléphone, à la tablette et à l’ordinateur.
 
 ```bash
 npm install

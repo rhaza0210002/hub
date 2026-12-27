@@ -21,12 +21,12 @@ export default function AppIcon({ app }: { app: App }) {
       <button
         type="button"
         aria-haspopup="dialog"
-        className={`flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl p-2 text-center ${contour}`}
+        className={`flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl p-2 text-center hover:bg-white/10 ${contour}`}
         onClick={() => dialog.current?.showModal()}
       >
         <span
           aria-hidden="true"
-          className={`flex size-24 items-center justify-center rounded-3xl text-5xl ${bientot ? "grayscale" : ""}`}
+          className={`flex size-24 items-center justify-center rounded-3xl text-5xl lg:size-32 lg:text-6xl ${bientot ? "grayscale" : ""}`}
           style={{ backgroundColor: bientot ? "#4a4860" : app.couleur }}
         >
           {app.icone}
