@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { aPropos, type App } from "../apps";
 
 const contour =
@@ -10,23 +10,49 @@ const lienTexte = `inline-block font-semibold underline underline-offset-4 ${con
 
 export default function AppIcon({ app }: { app: App }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const bouton = useRef<HTMLButtonElement>(null);
   const titre = useId();
   const texte = useId();
   const bientot = app.statut === "bientot";
   const estAPropos = app.id === "a-propos";
   const ouvrable = !bientot && app.lien;
 
+  // Ouvrir une fiche ajoute une étape à l'historique : le bouton retour la ferme
+  useEffect(() => {
+    const suivreHistorique = () => {
+      const fenetre = dialog.current;
+      if (!fenetre) return;
+      const voulue = window.history.state?.fiche === app.id;
+      if (voulue && !fenetre.open) fenetre.showModal();
+      if (!voulue && fenetre.open) fenetre.close();
+    };
+    suivreHistorique();
+    window.addEventListener("popstate", suivreHistorique);
+    return () => window.removeEventListener("popstate", suivreHistorique);
+  }, [app.id]);
+
+  const ouvrir = () => {
+    dialog.current?.showModal();
+    window.history.pushState({ fiche: app.id }, "");
+  };
+
+  const apresFermeture = () => {
+    if (window.history.state?.fiche === app.id) window.history.back();
+    bouton.current?.focus();
+  };
+
   return (
     <>
       <button
+        ref={bouton}
         type="button"
         aria-haspopup="dialog"
         className={`flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl p-2 text-center hover:bg-white/10 ${contour}`}
-        onClick={() => dialog.current?.showModal()}
+        onClick={ouvrir}
       >
         <span
           aria-hidden="true"
-          className={`flex size-24 items-center justify-center rounded-3xl text-5xl lg:size-32 lg:text-6xl ${bientot ? "grayscale" : ""}`}
+          className={`flex size-28 items-center justify-center rounded-3xl text-6xl ${bientot ? "grayscale" : ""}`}
           style={{ backgroundColor: bientot ? "#4a4860" : app.couleur }}
         >
           {app.icone}
@@ -43,16 +69,29 @@ export default function AppIcon({ app }: { app: App }) {
         )}
       </button>
 
-      {/* <dialog> natif : Échap ferme, et le focus revient sur l'icône */}
+      {/* <dialog> natif : pleine page sur mobile, fenêtre centrée sur ordinateur */}
       <dialog
         ref={dialog}
+        onClose={apresFermeture}
         aria-labelledby={titre}
         aria-describedby={texte}
-        className="m-auto w-[min(22rem,calc(100%-2rem))] rounded-3xl border-2 border-[#d6d3ea] bg-ecran p-6 text-center text-white backdrop:bg-black/75"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-ecran text-center text-white backdrop:bg-black/75 lg:m-auto lg:h-fit lg:max-h-[85dvh] lg:w-[36rem] lg:rounded-3xl lg:border-4 lg:border-[#d6d3ea]"
       >
-        <h2 id={titre} className="text-3xl font-bold">
-          {app.nom}
-        </h2>
+        <div
+          className="sticky top-0 flex items-center justify-between gap-4 px-5 py-3 text-left text-[#14122b]"
+          style={{ backgroundColor: bientot ? "#d6d3ea" : app.couleur }}
+        >
+          <h2 id={titre} className="text-2xl font-bold">
+            {app.nom}
+          </h2>
+          <form method="dialog">
+            <button className="min-h-12 cursor-pointer rounded-full bg-[#14122b] px-6 text-xl font-semibold text-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#14122b]">
+              Fermer
+            </button>
+          </form>
+        </div>
+
+        <div className="mx-auto max-w-md p-6">
         {(bientot || estAPropos) && (
           <p className="mt-2 text-lg font-semibold text-[#d6d3ea]">
             {estAPropos ? aPropos.titre : "Bientôt"}
@@ -102,19 +141,11 @@ export default function AppIcon({ app }: { app: App }) {
           </>
         )}
 
-        <div className="mt-6 flex flex-col gap-4">
           {ouvrable && (
-            <a href={ouvrable} className={`${grosBouton} bg-white text-black`}>
+            <a href={ouvrable} className={`${grosBouton} mt-6 bg-white text-black`}>
               Ouvrir {app.nom}
             </a>
           )}
-          <form method="dialog">
-            <button
-              className={`${grosBouton} ${ouvrable ? "border-2 border-[#d6d3ea]" : "bg-white text-black"}`}
-            >
-              Fermer
-            </button>
-          </form>
         </div>
       </dialog>
     </>
