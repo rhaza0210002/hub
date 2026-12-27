@@ -8,6 +8,7 @@ export type App = {
   couleur: string; // fond de l'icône allumée
   phrase: string;
   lien: string | null;
+  technos?: string[];
   statut: "disponible" | "bientot";
 };
 
@@ -15,12 +16,16 @@ export type App = {
 export const aPropos: {
   titre: string;
   presentation: string;
-  contact: string | null; // ex. "mailto:…" ou l'adresse d'un profil public
+  diplome: string;
+  github: string | null;
+  linkedin: string | null; // adresse du profil public ; null = lien masqué
 } = {
   titre: "Développeuse web fullstack",
   presentation: 
     "Mallaury, développeuse web fullstack. Je crée des outils doux et accessibles pour les cerveaux qui partent dans tous les sens : peu de décisions, pas de pression, et un peu d'aventure.",
-  contact: "https://github.com/rhaza0210002",
+  diplome: "Titre professionnel Développeuse web et web mobile",
+  github: "https://github.com/rhaza0210002",
+  linkedin: null,
 };
 
 export const apps: App[] = [
@@ -31,6 +36,7 @@ export const apps: App[] = [
     couleur: "#ffb86b",
     phrase: "Prépare tes sorties comme des quêtes. Ton kit à cocher, ton heure de départ, et tu pars l'esprit léger.",
     lien: "https://besace.pages.dev/",
+    technos: ["Next.js", "React", "TypeScript", "PWA hors connexion"],
     statut: "disponible",
   },
   {
