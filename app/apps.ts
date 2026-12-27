@@ -25,7 +25,7 @@ export const aPropos: {
     "Mallaury, développeuse web fullstack. Je crée des outils doux et accessibles pour les cerveaux qui partent dans tous les sens : peu de décisions, pas de pression, et un peu d'aventure.",
   diplome: "Titre professionnel Développeuse web et web mobile",
   github: "https://github.com/rhaza0210002",
-  linkedin: null,
+  linkedin: "https://www.linkedin.com/in/mallaury-de-oliveira",
 };
 
 export const apps: App[] = [
