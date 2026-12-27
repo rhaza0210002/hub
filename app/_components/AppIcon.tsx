@@ -64,7 +64,7 @@ export default function AppIcon({ app }: { app: App }) {
               {aPropos.contact ? (
                 <a
                   href={aPropos.contact}
-                  className="font-semibold underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="inline-block font-semibold underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   Me contacter sur GitHub
                 </a>
