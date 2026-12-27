@@ -41,6 +41,18 @@ export default function AppIcon({ app }: { app: App }) {
     bouton.current?.focus();
   };
 
+  // Le fond sombre appartient au <dialog> : on ferme si le clic tombe hors de son cadre
+  const fermerSiDehors = (e: React.MouseEvent<HTMLDialogElement>) => {
+    if (e.target !== e.currentTarget) return;
+    const cadre = e.currentTarget.getBoundingClientRect();
+    const dehors =
+      e.clientX < cadre.left ||
+      e.clientX > cadre.right ||
+      e.clientY < cadre.top ||
+      e.clientY > cadre.bottom;
+    if (dehors) e.currentTarget.close();
+  };
+
   return (
     <>
       <button
@@ -73,6 +85,7 @@ export default function AppIcon({ app }: { app: App }) {
       <dialog
         ref={dialog}
         onClose={apresFermeture}
+        onClick={fermerSiDehors}
         aria-labelledby={titre}
         aria-describedby={texte}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-ecran text-center text-white backdrop:bg-black/75 lg:m-auto lg:h-fit lg:max-h-[85dvh] lg:w-[36rem] lg:rounded-3xl lg:border-4 lg:border-[#d6d3ea]"
@@ -85,8 +98,18 @@ export default function AppIcon({ app }: { app: App }) {
             {app.nom}
           </h2>
           <form method="dialog">
-            <button className="min-h-12 cursor-pointer rounded-full bg-[#14122b] px-6 text-xl font-semibold text-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#14122b]">
-              Fermer
+            <button
+              aria-label="Fermer"
+              className="flex size-14 cursor-pointer items-center justify-center rounded-full bg-[#14122b] text-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#14122b]"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7">
+                <path
+                  d="M5 5l14 14M19 5L5 19"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
           </form>
         </div>
