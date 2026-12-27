@@ -1,10 +1,19 @@
+"use client";
+
+import { useId, useRef } from "react";
 import type { App } from "../apps";
 
+const zone =
+  "flex w-full flex-col items-center gap-2 rounded-2xl p-2 text-center focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 export default function AppIcon({ app }: { app: App }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titre = useId();
+  const texte = useId();
   const bientot = app.statut === "bientot";
 
-  return (
-    <div className="flex flex-col items-center gap-2 text-center">
+  const contenu = (
+    <>
       <span
         aria-hidden="true"
         className={`flex size-24 items-center justify-center rounded-3xl text-5xl ${bientot ? "grayscale" : ""}`}
@@ -18,6 +27,51 @@ export default function AppIcon({ app }: { app: App }) {
           Bientôt
         </span>
       )}
-    </div>
+    </>
   );
+
+  if (bientot) {
+    return (
+      <>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          className={`${zone} cursor-pointer`}
+          onClick={() => dialog.current?.showModal()}
+        >
+          {contenu}
+        </button>
+        {/* <dialog> natif : Échap ferme, et le focus revient sur l'icône */}
+        <dialog
+          ref={dialog}
+          aria-labelledby={titre}
+          aria-describedby={texte}
+          className="m-auto w-[min(22rem,calc(100%-2rem))] rounded-3xl border-2 border-[#d6d3ea] bg-ecran p-6 text-center text-white backdrop:bg-black/75"
+        >
+          <h2 id={titre} className="text-3xl font-bold">
+            {app.nom}
+          </h2>
+          <p className="mt-2 text-lg font-semibold text-[#d6d3ea]">Bientôt</p>
+          <p id={texte} className="mt-4 text-xl">
+            {app.phrase}
+          </p>
+          <form method="dialog" className="mt-6">
+            <button className="min-h-12 cursor-pointer rounded-full bg-white px-8 text-xl font-semibold text-black focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white">
+              Fermer
+            </button>
+          </form>
+        </dialog>
+      </>
+    );
+  }
+
+  if (app.lien) {
+    return (
+      <a href={app.lien} className={zone}>
+        {contenu}
+      </a>
+    );
+  }
+
+  return <div className={zone}>{contenu}</div>;
 }
