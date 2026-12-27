@@ -1,7 +1,6 @@
 # Idées
 
 ## En cours
-- Deux habits : bureau sur ordinateur, téléphone sur mobile (feat/bureau)
 
 ## Plus tard
 - Fenêtres déplaçables
@@ -9,3 +8,4 @@
 - Mode sombre
 
 ## Fait
+- Deux habits : bureau sur ordinateur, téléphone sur mobile

@@ -5,7 +5,7 @@ Fil rouge : des outils pensés pour les cerveaux TDAH, accessibles et sans press
 Site public : aucune donnée personnelle, aucun compte, aucune clé.
 
 ## Prochaine étape
-- [ ] feat/bureau : validation, puis fusion et publication
+- [x] feat/bureau : bureau sur ordinateur, téléphone sur mobile, publié
 - [x] feat/accueil : fiches, titre, aperçu, fusion et publication
 - [ ] Essayer le site avec un vrai lecteur d’écran
 
