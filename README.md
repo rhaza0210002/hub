@@ -9,14 +9,13 @@ npm run dev
 
 ## Mise en ligne (Cloudflare Pages)
 
-Réglages du projet, avec le dépôt GitHub connecté :
+En ligne : https://mallaury-portfolio.pages.dev/
 
-| Réglage | Valeur |
-| --- | --- |
-| Framework preset | `Next.js (Static HTML Export)` |
-| Build command | `npm run build` |
-| Build output directory | `out` |
-| Production branch | `main` |
+Pousser sur GitHub ne met **pas** le site à jour. Depuis `main` :
 
-Aucune variable d'environnement n'est nécessaire. La version de Node vient de `.nvmrc`,
-les en-têtes de sécurité de `public/_headers`.
+```bash
+npm run build
+npx wrangler pages deploy out --project-name mallaury-portfolio --branch main
+```
+
+Aucune variable d'environnement n'est nécessaire. Les en-têtes de sécurité sont dans `public/_headers`.
